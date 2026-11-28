@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased text-[14px] leading-[1.45]; font-feature-settings: 'ss01', 'cv11'; }
+  button { @apply cursor-pointer; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  ::selection { background: #cfdafc; }
+}
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+  .label { @apply font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-3; }
+}
