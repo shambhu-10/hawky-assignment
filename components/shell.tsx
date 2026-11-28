@@ -2,7 +2,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { Gauge, Info, ListChecks, Megaphone, RotateCcw } from 'lucide-react';
+import { FileText, Gauge, Info, ListChecks, Megaphone, RotateCcw } from 'lucide-react';
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 import { StoreProvider, useStore } from '@/lib/store';
 import { cx, Drawer } from './ui';
 
@@ -61,13 +63,17 @@ function Frame({ children }: { children: ReactNode }) {
           <button onClick={() => setAbout(true)} className="flex w-full items-center gap-2 rounded-lg border border-line px-3 py-2 text-left text-[12.5px] text-ink-2 hover:border-ink-3">
             <Info size={14} /> Sample data
           </button>
+          <a href={`${BASE}/breltz-one-pager.pdf`} target="_blank" rel="noreferrer" className="flex w-full items-center gap-2 rounded-lg border border-line px-3 py-2 text-[12.5px] text-ink-2 hover:border-ink-3">
+            <FileText size={14} /> Process note (PDF)
+          </a>
           <div className="px-1 text-[11.5px] text-ink-3">Prototype by Hawky.ai</div>
         </div>
       </aside>
       <main className="min-w-0 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-[1120px]">{children}</div>
-        <div className="mx-auto mt-10 flex max-w-[1120px] items-center justify-between lg:hidden">
+        <div className="mx-auto mt-10 flex max-w-[1120px] items-center justify-between gap-4 lg:hidden">
           <button onClick={() => setAbout(true)} className="text-[12.5px] text-ink-2 underline underline-offset-2">About this data</button>
+          <a href={`${BASE}/breltz-one-pager.pdf`} target="_blank" rel="noreferrer" className="text-[12.5px] text-ink-2 underline underline-offset-2">Process note (PDF)</a>
         </div>
       </main>
       <Drawer open={about} onClose={() => setAbout(false)} eyebrow="About" title="A prototype with sample data">
